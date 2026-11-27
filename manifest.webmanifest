@@ -1,0 +1,14 @@
+{
+  "name": "Us",
+  "short_name": "Us",
+  "display": "standalone",
+  "background_color": "#EDE5D8",
+  "theme_color": "#EDE5D8",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    { "src": "icons/us-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/us-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/us-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

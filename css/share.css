@@ -1,0 +1,35 @@
+/* R-34、R-90 至 R-92 分享面板、提示与首页菜单 */
+.share-preview {
+  width: min(calc(100vw - var(--safe-left) - var(--safe-right) - 24px), 530px);
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 16px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--card-depth);
+  color: var(--ink);
+}
+.share-preview::backdrop { background: rgba(31,26,23,.64); }
+body:has(.share-preview[open]) { overflow: hidden; }
+.share-panel { display: grid; justify-items: center; gap: 10px; padding: 12px; }
+.share-panel img {
+  width: auto;
+  height: min(680px, calc(100dvh - var(--safe-top) - var(--safe-bottom) - 138px));
+  max-width: 100%;
+  object-fit: contain;
+}
+.share-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; }
+.share-controls button:first-of-type { background: var(--wine); color: var(--card); }
+.share-wechat { margin: 0; font: 400 13px var(--sans); }
+.share-menu {
+  position: fixed; z-index: 91; padding: 4px; border-radius: 10px;
+  background: var(--card); box-shadow: var(--card-depth);
+}
+.share-status:not([hidden]) {
+  position: fixed; z-index: 92; bottom: calc(var(--safe-bottom) + 88px);
+  left: 50%; transform: translateX(-50%); max-width: calc(100vw - 32px);
+  padding: 10px 16px; background: var(--wine); color: var(--card); border-radius: 10px;
+}
+.days { -webkit-touch-callout: none; }
+.letter-controls [aria-disabled="true"] { opacity: .55; cursor: default; }

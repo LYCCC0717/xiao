@@ -1,0 +1,38 @@
+/* R-38、R-41、R-79 倒计时卡片与纵向时间线 */
+.moments-upcoming h2 { font: 900 22px/1.25 var(--serif); margin-bottom: 14px; }
+.moments-countdowns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(156px, 1fr); gap: 14px; overflow-x: auto; padding: 2px 2px 14px; }
+.moment-countdown { display: grid; align-content: start; min-width: 0; padding: 20px 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--card-edge), var(--card-depth); }
+.moment-countdown.moment-full { outline: 1px solid var(--gold); outline-offset: -1px; }
+.moment-countdown b { color: var(--wine); font: 400 56px/.98 var(--display); }
+.moment-countdown h3 { margin-top: 12px; font: 600 17px/1.4 var(--serif); }
+.moment-countdown :is(time,small) { margin-top: 4px; color: var(--muted); font: 14px/1.45 var(--sans); }
+.moment-timeline { display: grid; position: relative; gap: 28px; margin-top: 38px; padding-block: 14px; }
+.moment-timeline::before {
+  content: ""; position: absolute; left: 20px; inset-block: 0; width: 1px;
+  background: var(--line); transform: scaleY(0); transform-origin: top;
+}
+.moment-timeline.moment-line-visible::before { animation: moment-line 900ms var(--ease-in-out) both; }
+@keyframes moment-line { to { transform: scaleY(1); } }
+.moment-entry { position: relative; padding-left: 44px; min-width: 0; }
+.moment-entry::before {
+  content: ""; position: absolute; top: 9px; left: 16px; width: 9px; height: 9px;
+  border-radius: 50%; z-index: 1; background: var(--ink);
+}
+.moment-entry.moment-key::before { background: var(--wine); box-shadow: 0 0 0 4px rgba(107,30,42,.15); }
+.moment-story time { font: italic 400 18px var(--display); }
+.moment-story h2 { font: 900 24px/1.3 var(--serif); margin-top: 7px; }
+.moment-location { color: var(--muted); font: 13px/1.5 var(--sans); margin-top: 4px; }
+.moment-story .photo-frame { border-radius: 18px; aspect-ratio: 4/3; margin-top: 12px; }
+.moment-text { margin-top: 12px; font: 400 16px/1.8 var(--serif); }
+.moment-mark { position: relative; justify-self: start; margin-left: 20px; border-radius: 99px; padding: 5px 12px; background: var(--card); font: italic 400 14px/1.4 var(--display); }
+.moment-share { display: flex; width: max-content; margin: 32px auto 0; }
+@media (min-width: 1100px) {
+  .moment-countdown { padding: 24px; }
+  .moment-timeline::before { left: 50%; }
+  .moment-entry { width: 50%; padding-inline: 0 28px; }
+  .moment-entry::before { left: auto; right: -5px; }
+  .moment-entry.moment-right { justify-self: end; padding-inline: 28px 0; }
+  .moment-entry.moment-right::before { left: -4px; right: auto; }
+  .moment-mark { justify-self: center; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .moment-timeline::before, .moment-timeline.moment-line-visible::before { animation: none; transform: none; } }

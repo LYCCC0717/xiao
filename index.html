@@ -1,185 +1,210 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f2ed">
-  <title>我们 · A LIVING ARCHIVE OF TWO</title>
-  <meta name="description" content="我们的故事、时间、纪念日与去过的地方。一页一页地翻。">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/music.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDE5D8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Us">
+<title>Our Little World</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236B1E2A'/%3E%3Ctext x='32' y='42' fill='%23FBF8F3' text-anchor='middle' font-family='Georgia' font-style='italic' font-weight='700' font-size='26'%3EUs%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/home-effects.css">
+<link rel="stylesheet" href="css/detail.css">
+<link rel="stylesheet" href="css/album.css">
+<link rel="stylesheet" href="css/letters.css">
+<link rel="stylesheet" href="css/moments.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/share.css">
+<link rel="stylesheet" href="css/pwa.css">
+<link rel="stylesheet" href="css/lock.css">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="font" href="fonts/noto-0.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/playfair-italic.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/mashan.woff2" type="font/woff2" crossorigin>
 </head>
-<body class="is-home">
-  <div class="photo-bg" id="photoBg" aria-hidden="true"></div>
-  <div class="veil" aria-hidden="true"></div>
-
-  <!-- ── 外层首页 ─────────────────────────────────────────── -->
-  <section class="home" id="home" aria-labelledby="coverTitle">
-    <div class="home__aura" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="home__wall" id="homeWall" aria-hidden="true"></div>
-    <div class="home__inner">
-      <p class="eyebrow home__eyebrow"><span class="eyebrow__n">00</span><span>PROLOGUE</span></p>
-      <h1 class="cover__title home__title" id="coverTitle">我们</h1>
-      <p class="cover__sub home__sub" id="coverSub">A LIVING ARCHIVE OF TWO</p>
-
-      <div class="home__cards">
-        <button class="home-card glass" type="button" data-enter="p-time" style="--ar:6/5">
-          <span class="home-card__pic" aria-hidden="true"><img data-home-pic="0" alt="" loading="lazy" decoding="async"></span>
-          <span class="home-card__k">DAYS TOGETHER</span>
-          <span class="home-card__v"><b id="daysNum">0000</b><small>天</small></span>
-          <span class="home-card__s" id="sinceLine">自 —</span>
-        </button>
-        <button class="home-card glass" type="button" data-enter="p-places" style="--ar:3/2">
-          <span class="home-card__pic" aria-hidden="true"><img data-home-pic="1" alt="" loading="lazy" decoding="async"></span>
-          <span class="home-card__k">PLACES</span>
-          <span class="home-card__v"><b id="homePlaces">0</b><small>座城市</small></span>
-          <span class="home-card__s">一起去过的地方</span>
-        </button>
-        <button class="home-card glass" type="button" data-enter="p-memories" style="--ar:3/2">
-          <span class="home-card__pic" aria-hidden="true"><img data-home-pic="2" alt="" loading="lazy" decoding="async"></span>
-          <span class="home-card__k">LITTLE MOMENTS</span>
-          <span class="home-card__v"><b id="homeMoments">0</b><small>个瞬间</small></span>
-          <span class="home-card__s">吃过的、玩过的</span>
-        </button>
-        <button class="home-card glass" type="button" data-enter="p-dates" style="--ar:6/5">
-          <span class="home-card__pic" aria-hidden="true"><img data-home-pic="3" alt="" loading="lazy" decoding="async"></span>
-          <span class="home-card__k">NEXT ANNIVERSARY</span>
-          <span class="home-card__v"><b id="homeNext">—</b><small id="homeNextUnit">天</small></span>
-          <span class="home-card__s" id="homeNextName">下一个纪念日</span>
-        </button>
-      </div>
-
-      <button class="home__start glass glass--pill glass--tilt" id="startBtn" type="button" data-enter="p-places">
-        <span class="home__start-label">开始回忆</span>
-        <span class="home__start-go" aria-hidden="true">→</span>
-      </button>
+<body>
+<!-- R-50 至 R-53 密码屏与开场 -->
+<section class="lock" id="lock" hidden>
+  <div class="lock-panel">
+    <span class="lock-logo" aria-hidden="true">Us</span>
+    <h1 id="lock-title"></h1>
+    <p id="lock-hint"></p>
+    <div class="lock-entry" id="lock-entry">
+      <div class="lock-dots" id="lock-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <input id="lock-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-labelledby="lock-hint" aria-describedby="lock-error">
     </div>
-  </section>
-
-  <!-- ── 内层：点击「开始回忆」后淡入 ─────────────────────── -->
-  <div class="stage" id="stage">
-  <!-- ── 顶部 / 常驻的玻璃工具条 ───────────────────────────── -->
-  <header class="hud">
-    <a class="hud__brand glass glass--pill" href="#" aria-label="回到首页">
-      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="19.2" fill="none" stroke="currentColor" stroke-opacity=".5"/>
-        <path d="M20 9 L22.4 17.6 L31 20 L22.4 22.4 L20 31 L17.6 22.4 L9 20 L17.6 17.6 Z"/>
-      </svg>
-      <span class="hud__name" id="brandName">我们</span>
-      <span class="hud__sub" id="brandSub">A LIVING ARCHIVE OF TWO</span>
-    </a>
-
-    <div class="hud__tools">
-      <button class="hud__day glass glass--pill" id="dayBtn" type="button">
-        <b id="daysMini">0000</b>
-        <span>DAYS</span>
-      </button>
-      <div class="hud__pager glass glass--pill" aria-hidden="true">
-        <b id="pagerNow">01</b>
-        <i class="hud__track"><b id="pagerFill"></b></i>
-        <span id="pagerAll">05</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- ── 右侧章节导航 ─────────────────────────────────────── -->
-  <nav class="rail" id="rail" aria-label="章节导航"></nav>
-
-  <!-- ── 翻页容器 ─────────────────────────────────────────── -->
-  <main class="deck" id="deck" tabindex="-1">
-
-    <!-- 01 · 去过的地方 -->
-    <section class="page" id="p-places" data-label="地点" aria-labelledby="placesTitle">
-      <span class="ghost" data-par="-.1" aria-hidden="true">01</span>
-      <div class="page__inner">
-        <header class="head">
-          <p class="eyebrow"><span class="eyebrow__n">01</span><span>PLACES</span></p>
-          <h2 class="head__title" id="placesTitle">去过的地方</h2>
-        </header>
-        <div class="geo">
-          <div class="mapline" id="map" aria-hidden="true"></div>
-          <div class="places" id="places"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 · 合并的照片瀑布流，单独停用粒子 -->
-    <section class="page page--memories" id="p-memories" data-label="日常" data-scrollable aria-labelledby="memoriesTitle">
-      <span class="ghost" data-par="-.1" aria-hidden="true">02</span>
-      <div class="page__inner">
-        <header class="head">
-          <p class="eyebrow"><span class="eyebrow__n">02</span><span>OUR LITTLE MOMENTS</span></p>
-          <h2 class="head__title" id="memoriesTitle">和你一起的日常</h2>
-          <p class="head__description">吃过的、玩过的，都是想再和你经历一次的日子。</p>
-        </header>
-        <div class="memory-filters" role="group" aria-label="筛选共同回忆">
-          <button class="glass glass--pill" type="button" data-memory-filter="all" aria-pressed="true">全部</button>
-          <button class="glass glass--pill" type="button" data-memory-filter="food" aria-pressed="false">一起吃饭</button>
-          <button class="glass glass--pill" type="button" data-memory-filter="play" aria-pressed="false">一起玩</button>
-          <span class="memory-count" id="memoryCount" aria-live="polite"></span>
-        </div>
-        <div class="memory-grid" id="memoryGrid" aria-label="共同回忆"></div>
-      </div>
-    </section>
-
-    <!-- 03 · 时间长廊 -->
-    <section class="page" id="p-time" data-label="时间" aria-labelledby="timeTitle">
-      <span class="ghost" data-par="-.1" aria-hidden="true">03</span>
-      <div class="page__inner">
-        <header class="head">
-          <p class="eyebrow"><span class="eyebrow__n">03</span><span>CORRIDOR</span></p>
-          <h2 class="head__title" id="timeTitle">时间长廊</h2>
-        </header>
-        <ol class="time" id="time"></ol>
-      </div>
-    </section>
-
-    <!-- 04 · 纪念日 -->
-    <section class="page" id="p-dates" data-label="纪念日" aria-labelledby="datesTitle">
-      <span class="ghost" data-par="-.1" aria-hidden="true">04</span>
-      <div class="page__inner">
-        <header class="head">
-          <p class="eyebrow"><span class="eyebrow__n">04</span><span>ANNIVERSARY</span></p>
-          <h2 class="head__title" id="datesTitle">纪念日</h2>
-        </header>
-        <div class="dates" id="dates"></div>
-      </div>
-    </section>
-
-    <!-- 05 · 未完 -->
-    <section class="page page--end" id="p-end" data-label="未完" aria-labelledby="endTitle">
-      <span class="ghost" data-par="-.1" aria-hidden="true">05</span>
-      <div class="page__inner">
-        <p class="eyebrow"><span class="eyebrow__n">05</span><span>TO BE CONTINUED</span></p>
-        <h2 class="end__title" id="endTitle">未完</h2>
-        <div class="end__lines" id="endLines"></div>
-        <button class="cta glass glass--tilt" id="endBtn" type="button">
-          <span class="cta__no">∞</span>
-          <span class="cta__label">打开未完成的展品</span>
-          <span class="cta__go" aria-hidden="true">→</span>
-        </button>
-
-        <footer class="foot">
-          <span class="dim">© <span id="year">2026</span> · 我们</span>
-          <button class="foot__top glass glass--pill" id="topBtn" type="button">回到首页 ↑</button>
-        </footer>
-      </div>
-    </section>
-  </main>
+    <div class="lock-result"><p id="lock-error" role="status" aria-live="polite"></p><button type="button" id="lock-retry" hidden></button></div>
   </div>
+  <p class="lock-footer" id="lock-footer"></p>
+</section>
+<section class="opening" id="opening" hidden>
+  <div class="opening-panel">
+    <h1 id="opening-names"></h1>
+    <p id="opening-count"></p>
+    <p id="opening-welcome"></p>
+  </div>
+  <button type="button" id="opening-skip"></button>
+</section>
+<!-- R-10、R-36、R-60 单页外壳与首页结构 -->
+<div id="site-notices" class="site-notices"></div>
+<header class="top" id="topbar" hidden>
+  <div class="brand"><span class="logo">Us</span><em>Our Little World</em></div>
+  <nav class="tabs"><a href="#/" class="on" data-label="nav.home"></a><a href="#/album" data-label="nav.album"></a><a href="#/map" data-label="nav.map"></a><a href="#/things" data-label="nav.things"></a><a href="#/letters" data-label="nav.letters"></a></nav>
+  <div class="today" id="today"></div>
+  <button class="site-menu-toggle" id="site-menu-toggle" data-aria="nav.menu" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" hidden><span></span><span></span></button>
+</header>
+<dialog class="site-menu" id="site-menu">
+  <button class="site-menu-close" id="site-menu-close" data-aria="nav.close" type="button" autofocus><span></span><span></span></button>
+  <nav></nav>
+</dialog>
 
-  <!-- ── 音乐 ─────────────────────────────────────────────── -->
-  <aside id="musicPlayer" aria-label="唱片机音乐播放器"></aside>
+<main class="bento" id="home-view" hidden>
+  <article class="card hero">
+    <img width="400" height="300" class="fill" id="heroImg" alt="">
+    <div class="hero-light" aria-hidden="true"></div><div class="shade"></div>
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <circle cx="60" cy="60" r="57"/>
+      <text><textPath href="#circ" id="stampText"></textPath></text>
+      <text x="60" y="71" text-anchor="middle" class="stamp-c">&amp;</text>
+    </svg>
+    <p class="vow" id="vow"></p>
+    <div class="hero-text">
+      <p class="kicker" id="hero-kicker" data-label="home.kicker"></p>
+      <h1 id="names"></h1>
+      <p id="hero-wish" hidden></p>
+      <p class="since" id="since"></p>
+    </div>
+  </article>
 
-  <script src="js/data.js"></script>
-  <script src="js/food-data.js"></script>
-  <script src="js/play-data.js"></script>
-  <script src="js/time-data.js"></script>
-  <script src="js/dates-data.js"></script>
-  <script src="js/china-map.js"></script>
-  <script src="js/photo-bg.js"></script>
-  <script src="js/glass.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/music.js"></script>
+  <article class="card days wine">
+    <p class="eyebrow">Together<i data-label="home.labels.label2"></i></p>
+    <div class="days-num"><b id="days"></b><span id="days-unit" data-label="home.labels.label3"></span></div>
+    <div class="days-meta">
+      <ul class="break" id="break"></ul>
+      <p class="milestone" id="milestone"></p>
+    </div>
+    <span id="days-hint" hidden></span>
+  </article>
+
+  <article class="card next">
+    <p class="eyebrow">Next<i data-label="home.labels.label4"></i></p>
+    <div class="next-num"><b id="nextDays"></b><span id="nextUnit" data-label="home.labels.label5"></span></div>
+    <p class="next-label" id="nextLabel"></p>
+    <p class="next-date" id="nextDate"></p>
+    <p id="next-wish" hidden></p>
+    <div class="year-bar"><i id="yearBar"></i></div>
+  </article>
+
+  <article class="card song">
+    <img width="400" height="300" class="bg" id="songBg" alt="">
+    <p class="eyebrow">Our Song<i data-label="home.labels.label6"></i></p>
+    <div class="song-top">
+      <img width="400" height="300" class="cover" id="songCover" alt="">
+      <div><h2 id="songTitle"></h2><p class="artist" id="songArtist"></p></div>
+    </div>
+    <p class="song-note" id="songNote"></p>
+    <div class="prog"><i id="songProg"></i><input type="range" id="songSeek" min="0" max="0" step="any" value="0" hidden></div>
+    <div class="times"><span id="songAt"></span><span id="songLen"></span></div>
+    <div class="ctrl">
+      <button type="button" id="songPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" class="play" id="songPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <button type="button" id="songNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <p id="songEmpty" hidden></p>
+  </article>
+
+  <article class="card last">
+    <img width="400" height="300" class="fill" id="lastImg" alt="">
+    <div class="shade"></div>
+    <span class="chip" id="lastMeta"></span>
+    <div class="last-text">
+      <p class="eyebrow light">Last Date<i data-label="home.labels.label7"></i></p>
+      <h3 id="lastPlace"></h3>
+      <p id="lastNote"></p>
+    </div>
+  </article>
+
+  <article class="card cal">
+    <div class="row"><p class="cal-month" id="calMonth"></p><span class="cal-count" id="calCount"></span></div>
+    <div class="cal-grid" id="cal"></div>
+  </article>
+
+  <article class="card album">
+    <div class="mosaic" id="mosaic"></div>
+    <p class="eyebrow tag">Album<i data-label="home.labels.label8"></i></p>
+    <div class="album-tag"><b id="albumCount"></b><span data-label="home.labels.label9"></span></div>
+  </article>
+
+  <article class="card map">
+    <div class="row"><p class="eyebrow">Footprints<i data-label="home.labels.label10"></i></p><span class="big-inline"><b id="cityCount"></b><span data-label="home.stats.cities"></span></span></div>
+    <div class="map-wrap"><svg id="mapSvg" viewBox="0 0 400 300" aria-hidden="true"></svg></div>
+    <ul class="city-list" id="cityList"></ul>
+  </article>
+
+  <article class="card thing">
+    <div class="thing-photo" id="thing-photo"><img width="400" height="300" class="thing-img" id="thingImg" alt=""></div>
+    <div class="thing-quote" id="thing-quote" hidden aria-hidden="true"></div>
+    <div class="thing-body">
+      <p class="eyebrow">Little Things<i data-label="home.labels.label11"></i></p>
+      <p class="thing-text" id="thingText"></p>
+      <div class="thing-foot">
+        <span id="thingDate"></span>
+        <div class="pager">
+          <button type="button" id="prev" data-aria="home.labels.label17"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span id="thingIdx"></span>
+          <button type="button" id="nextBtn" data-aria="home.labels.label18"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card wish">
+    <p class="eyebrow">Wishes<i data-label="home.labels.label12"></i></p>
+    <div class="wish-top"><p class="wish-count"><b id="wishDone"></b><small id="wishAll"></small></p><span id="wishPct"></span></div>
+    <div class="bar-line"><i id="wishBar"></i></div>
+    <ul class="wish-list" id="wishList"></ul>
+  </article>
+
+  <article class="card letter">
+    <p class="eyebrow">Letter<i data-label="home.labels.label13"></i></p>
+    <svg class="envelope" viewBox="0 0 160 110" aria-hidden="true">
+      <rect class="env-body" x="4" y="14" width="152" height="92" rx="6"/>
+      <path class="env-line" d="M6 104 L66 58 M154 104 L94 58"/>
+      <path class="env-flap" d="M6 16 L80 70 L154 16 Z"/>
+      <circle class="seal" cx="80" cy="68" r="15"/>
+      <circle class="letter-new" id="letter-new" cx="100" cy="57" r="3" hidden/>
+      <text class="seal-t" x="80" y="74" text-anchor="middle">L</text>
+    </svg>
+    <p class="letter-to" id="letterTo"></p>
+    <p class="letter-info" id="letterInfo"></p>
+  </article>
+
+  <article class="card stats">
+    <p class="eyebrow">Numbers<i data-label="home.labels.label14"></i></p>
+    <div class="stat-grid" id="stats"></div>
+  </article>
+
+  <article class="card timeline">
+    <div class="row"><p class="eyebrow">Moments<i data-label="home.labels.label15"></i></p><span class="more" data-label="home.labels.label16"></span></div>
+    <ol class="tl" id="tl"></ol>
+  </article>
+</main>
+<main class="detail" id="detail-view" hidden></main>
+<audio id="audio" preload="none"></audio>
+<aside class="mini-player" id="mini-player" hidden>
+  <img id="mini-cover" width="40" height="40" alt="">
+  <a id="mini-title" href="#/"></a>
+  <button type="button" id="mini-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+  <button type="button" id="mini-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+</aside>
+<script type="module" src="js/bootstrap.js"></script>
+
 </body>
 </html>

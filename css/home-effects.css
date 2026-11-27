@@ -1,0 +1,99 @@
+/* R-38、R-39、R-41、R-45、R-47、R-60、R-62 首页质感和动效 */
+.bento:not([data-baseline]) .card { box-shadow: var(--card-edge), var(--card-depth); }
+.bento:not([data-baseline]) :is(.hero,.last,.song,.thing,.days,.album,.stats) {
+  box-shadow: var(--card-edge-dark), var(--card-depth);
+}
+.bento:not([data-baseline]) :is(.hero,.last) { background-color: var(--dark); }
+.bento:not([data-baseline]) .letter, .paper-texture {
+  background: var(--paper-corners), var(--paper-fiber), var(--paper);
+}
+.bento:not([data-baseline]) .hero img { filter: saturate(.92) contrast(1.04) sepia(.06); }
+.hero-light { display: none; }
+.bento:not([data-baseline]) .hero-light {
+  display: block; position: absolute; inset: 0; z-index: -2; background: var(--hero-vignette);
+}
+.hero-light::before {
+  content: ""; position: absolute; inset: 0; background: var(--hero-warmth); mix-blend-mode: soft-light;
+}
+.photo-grain { position: relative; min-width: 0; min-height: 0; overflow: hidden; isolation: isolate; }
+.photo-grain::after,
+.bento:not([data-baseline]) :is(.hero,.last):has(.fill:not([hidden])) .shade::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--photo-grain); mix-blend-mode: overlay; opacity: .16;
+}
+.bento:not([data-baseline]) :is(.hero,.last) .shade::before { z-index: -1; }
+.mosaic .photo-grain:first-child { grid-row: span 2; }
+.tl .photo-grain { border-radius: 18px; }
+.song-top .photo-grain { border-radius: 12px; flex: none; }
+.city-list .photo-grain { border-radius: 12px; flex: none; }
+.mini-player .photo-grain { border-radius: 12px; flex: none; }
+.thing-photo { flex: 0 0 40%; }
+.thing-photo .thing-img { width: 100%; height: 100%; }
+.bento[data-baseline] .thing-photo:not([hidden]) { display: contents; }
+.bento[data-baseline] .thing-photo .thing-img { width: 40%; height: auto; }
+.card[role="link"], .city-list a, .city-target { cursor: pointer; }
+.card:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+.city-list a { display: flex; gap: 10px; align-items: center; min-height: 44px; min-width: 44px; color: inherit; text-decoration: none; }
+.city-list :is(div,b) { min-width: 0; overflow-wrap: anywhere; }
+.city-target:focus-visible .map-hit { stroke: var(--wine); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.map-inset rect { fill: var(--card); stroke: var(--line); }
+.map-hit { fill: transparent; rx: 6px; }
+.map-wrap .map-index { font: 700 8px var(--display); fill: white; stroke: none; pointer-events: none; }
+.route-segment { fill: none; stroke: white; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.map-motion .halo {
+  transform-box: fill-box; transform-origin: center; opacity: 0;
+  animation: map-halo 2600ms var(--ease-out) infinite paused;
+}
+.map-motion .route { animation: map-route 1200ms linear infinite paused; }
+.map-motion.is-visible .halo, .map-motion.is-visible.is-drawn .route { animation-play-state: running; }
+@keyframes map-halo { from { transform: scale(1); opacity: .35; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes map-route { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -6; } }
+.motion-card { opacity: 0; transform: translateY(12px); }
+.rolling-days { position: absolute; left: 0; bottom: 0; width: max-content; transform-origin: left; }
+.timeline[data-animated] .tl .meta { position: relative; isolation: isolate; }
+.timeline[data-animated] .tl .meta::after {
+  content: ""; position: absolute; left: 4px; top: 50%; width: calc(100% + 14px); height: 1px;
+  background: var(--line); transform: scaleX(1); transform-origin: left; z-index: -1;
+}
+.timeline[data-animated] .tl li:last-child .meta::after { display: none; }
+.timeline[data-animated] .tl .dot-marker { display: block; width: 8px; height: 8px; flex: none; background: var(--ink); border-radius: 50%; }
+.timeline[data-animated] .tl .key .dot-marker { background: var(--wine); box-shadow: 0 0 0 4px rgba(107,30,42,.15); }
+.timeline[data-animated] .tl .meta::before { display: none; }
+.timeline[data-animated]:not(.timeline-drawn) .tl .meta::after { transform: scaleX(0); }
+.timeline[data-animated]:not(.timeline-drawn) .tl .dot-marker { opacity: 0; }
+.timeline-running .tl .meta::after { animation: timeline-line 900ms var(--ease-in-out) both; }
+@keyframes timeline-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.card-glow { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-glow {
+    display: block; position: absolute; top: 0; left: 0; z-index: 5; width: 420px; height: 420px;
+    pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease-out);
+    background: radial-gradient(circle closest-side, var(--highlight-light), transparent); mix-blend-mode: soft-light;
+  }
+  .card:hover > .card-glow, .city-cover:hover > .card-glow { opacity: 1; transition-duration: 200ms; }
+  :is(.hero,.last,.song,.thing,.days,.album,.stats,.city-cover) > .card-glow {
+    background: radial-gradient(circle closest-side, var(--highlight-dark), transparent); mix-blend-mode: screen;
+  }
+}
+.petals { position: fixed; inset: 0; pointer-events: none; z-index: 75; overflow: hidden; }
+.petals svg { position: absolute; top: -26px; }
+.letter-new { fill: var(--wine); }
+.bento:not([data-baseline]) #names { white-space: normal; overflow-wrap: anywhere; }
+.bento:not([data-baseline]) .song-top > div:not(.photo-grain) { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 1099px) {
+  .bento:not([data-baseline]) .pager button { width: 44px; height: 44px; }
+}
+@media (max-width: 520px) {
+  .thing-photo { flex: none; }
+  .thing-photo .thing-img { height: 200px; }
+  .bento[data-baseline] .thing-photo .thing-img { width: 100%; height: 200px; }
+  .bento:not([data-baseline]) .ctrl { gap: clamp(0px, 2vw, 18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-card { opacity: 1; transform: none; }
+  .map-motion .halo, .petals { display: none; }
+  .map-motion .route { animation: none; }
+  .map-motion .route-segment { stroke-dashoffset: 0; }
+  .timeline[data-animated] .tl .meta::after { transform: none; animation: none; }
+  .timeline[data-animated] .tl .dot-marker { opacity: 1; }
+}

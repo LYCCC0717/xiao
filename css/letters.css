@@ -1,0 +1,52 @@
+/* R-38、R-39b、R-46、R-78 信封、信纸与拆封动效 */
+.letter-grid { display: grid; gap: 18px; }
+.letter-preview {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16/10; min-width: 0;
+  width: min(100%, 86vw); margin-inline: auto; padding: 18px; border-radius: 18px;
+  box-shadow: var(--card-edge), var(--card-depth); text-decoration: none; color: var(--letter-ink); overflow: hidden;
+}
+.letter-preview::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(147deg, transparent 49.8%, var(--line) 50%, transparent 50.3%),
+    linear-gradient(33deg, transparent 49.8%, var(--line) 50%, transparent 50.3%);
+}
+.letter-address { align-self: center; color: var(--wine); font: 26px/1.15 var(--hand); text-shadow: 0 1px 2px var(--paper); }
+.letter-label { position: absolute; left: 16px; right: 66px; bottom: 16px; min-width: 0; }
+.letter-label time { display: block; font: italic 400 13px var(--display); color: var(--muted); }
+.letter-label strong { display: block; font: 600 15px/1.4 var(--serif); }
+.letter-stamp {
+  position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%; color: var(--paper); background: var(--wine);
+  font: italic 700 17px var(--display); box-shadow: var(--card-edge-dark), var(--card-depth);
+}
+.letter-unopened { position: absolute; top: 16px; right: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--wine); }
+.letter-reader { max-width: 720px; margin-inline: auto; }
+.letter-paper { color: var(--letter-ink); border-radius: 6px; padding: 28px 22px; box-shadow: var(--card-edge), var(--card-depth); }
+.letter-written { max-width: 22em; margin-inline: auto; font: 20px/1.9 var(--hand); letter-spacing: .02em; overflow-wrap: anywhere; }
+.letter-written h2 { font: 24px/1.45 var(--hand); margin-bottom: 1em; }
+.letter-body p { white-space: pre-line; }
+.letter-body p + p { margin-top: 1.9em; }
+.letter-signature { margin-top: 3.8em; text-align: right; }
+.letter-day { display: block; text-align: right; font-size: .9em; }
+.letter-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
+.letter-quote { position: fixed; z-index: 80; box-shadow: var(--card-depth); }
+.envelope-screen { width: 100%; display: grid; place-items: center; min-height: min(70vh, 550px); perspective: 900px; }
+.opening-envelope { display: block; position: relative; width: min(420px, 90%); aspect-ratio: 16/10; border-radius: 12px; perspective: 900px; box-shadow: var(--card-depth); }
+.envelope-front,.envelope-flap { position: absolute; inset: 0; background: var(--paper-corners), var(--paper-fiber), var(--paper); }
+.envelope-front { z-index: 2; clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%); }
+.envelope-flap { z-index: 3; height: 70%; transform-origin: top center; clip-path: polygon(0 0, 100% 0, 50% 92%); filter: brightness(.96); }
+.envelope-slip { position: absolute; z-index: 1; inset: 9% 8% 4%; display: grid; place-items: start center; padding-top: 14px; box-shadow: var(--card-depth); color: var(--letter-ink); font: 28px var(--hand); }
+.envelope-seal { position: absolute; z-index: 4; width: 36px; height: 36px; left: calc(50% - 18px); top: calc(62% - 18px); fill: var(--wine); overflow: visible; }
+.envelope-seal path { transform-origin: center; }
+@media (min-width: 521px) { .letter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .letter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .letter-paper { padding: 64px 72px; }
+  .letter-written { font-size: 24px; }
+  .letter-written h2 { font-size: 30px; }
+  .letter-day { font-size: 22px; }
+}
+@media (min-width: 1100px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bento:not([data-baseline]) .env-flap { transform-origin: center 16px; transition: transform 240ms var(--ease-out); }
+  .bento:not([data-baseline]) .letter:hover .env-flap { transform: perspective(900px) rotateX(-14deg); }
+}

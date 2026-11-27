@@ -1,0 +1,41 @@
+/* R-48、R-51、R-52、R-53 密码页和开场 */
+.lock,.opening {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+  padding: max(12px,var(--safe-top)) max(20px,var(--safe-right)) max(12px,var(--safe-bottom)) max(20px,var(--safe-left));
+  color: var(--ink); background: var(--bg); text-align: center;
+}
+.lock-panel { width: min(100%, 380px); transform: translateY(-6vh); }
+.lock-logo {
+  display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  font: italic 700 26px var(--display); color: var(--card); background: var(--wine);
+}
+#lock-title { margin-top: 28px; font: 900 32px/1.25 var(--serif); }
+#lock-hint { margin-top: 10px; color: var(--ink); opacity: .73; font: 14px/1.4 var(--sans); }
+.lock-entry { display: grid; position: relative; place-items: center; width: 208px; height: 44px; margin: 21px auto -15px; }
+.lock-entry:focus-within:has(:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 24px; }
+.lock-entry input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: text; font-size: 16px; }
+.lock-dots { display: flex; gap: 18px; }
+.lock-dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgb(31 26 23 / .30); }
+.lock-dots .on { background: var(--wine); border-color: var(--wine); }
+.lock-result { height: 20px; margin-top: 20px; display: flex; gap: 8px; justify-content: center; align-items: center; }
+#lock-error { color: var(--wine); font: 14px/1.4 var(--sans); }
+#lock-retry { min-width: 44px; min-height: 44px; color: var(--wine); text-decoration: underline; font: 14px var(--sans); }
+.lock-footer { position: absolute; bottom: calc(var(--safe-bottom) + 16px); color: var(--ink); opacity: .65; font: 12px var(--sans); }
+.opening { z-index: 79; }
+.opening-panel { width: 100%; transform: translateY(-4vh); }
+#opening-names { margin: 0 0 14px; font: 900 104px/1 var(--serif); overflow-wrap: anywhere; }
+#opening-names em { font: italic 400 .62em var(--display); color: var(--gold); margin: 0 .12em; vertical-align: .08em; }
+#opening-count { font: 600 20px/1.4 var(--serif); }
+#opening-count b { font: 400 1.5em var(--display); font-variant-numeric: lining-nums tabular-nums; }
+#opening-welcome { margin-top: 16px; font: 30px/1.3 var(--hand); }
+#opening-welcome span { display: inline-block; white-space: pre; }
+#opening-skip { position: absolute; right: calc(var(--safe-right) + 16px); bottom: calc(var(--safe-bottom) + 12px); min-width: 44px; min-height: 44px; opacity: .5; font: 12px var(--sans); }
+.lock :focus-visible,.opening :focus-visible,.forget-area :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.forget-area { text-align: center; margin: 40px auto 0; font: 13px var(--sans); color: var(--wine); }
+.forget-area button { min-width: 44px; min-height: 44px; text-decoration: underline; }
+.forget-dialog { margin: auto; border: 0; border-radius: var(--radius); background: var(--paper); color: var(--ink); padding: 24px; max-width: min(380px,90vw); }
+.forget-dialog::backdrop { background: rgb(31 26 23 / .45); }
+.forget-dialog form { display: flex; gap: 14px; justify-content: center; margin-top: 14px; }
+@media (max-width: 1099px) { #opening-names { font-size: 72px; } }
+@media (max-width: 520px) { #lock-title { font-size: 26px; } #opening-names { font-size: 54px; } #opening-welcome { font-size: 24px; } }
+@media (orientation: landscape) and (max-height: 520px) { #opening-names { font-size: 60px; } }

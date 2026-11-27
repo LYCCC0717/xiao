@@ -1,0 +1,14 @@
+private/
+node_modules/
+screenshots/
+SPEC.md
+REPORT.md
+PROGRESS.md
+prompts/
+*.log
+.preview/
+.baseline-assets/
+.build-tools/
+tests/fixture/generated/
+tests/fixture/legacy-data.js
+tests/fixture/baseline.js

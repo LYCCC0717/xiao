@@ -1,0 +1,17 @@
+/* R-34、R-94 至 R-96 提示条和独立应用返回入口 */
+.site-notices { max-width: 1280px; margin-inline: auto; display: grid; gap: 6px; }
+.site-notices:has(.site-notice) { margin-bottom: 10px; }
+.site-notice {
+  display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 8px;
+  border-radius: 12px; padding-inline: 12px 4px; font: 13px/1.5 var(--sans);
+}
+.site-notice span { padding-block: 6px; overflow-wrap: anywhere; }
+.site-notice button { min-width: 44px; min-height: 44px; padding-inline: 8px; white-space: nowrap; }
+.wx-notice { background: var(--wine); color: var(--card); }
+.wx-notice button { font-size: 24px; }
+.update-notice { background: var(--card); color: var(--ink); box-shadow: var(--card-depth); }
+.update-notice button { color: var(--wine); text-decoration: underline; }
+.standalone-back { display: none; }
+@media (display-mode: standalone) {
+  .standalone-back:not([hidden]) { display: inline-flex; margin-bottom: 8px; }
+}

@@ -1,145 +1,30 @@
-# 《我们》私人艺术馆
+# Our Little World
 
-纯静态网站：HTML + CSS + 原生 JS，不依赖任何框架、CDN 或外部字体，国内任何静态托管都能直接部署。
+第一次使用时，在仓库根目录打开终端。安装 Node.js 22 或更新的 LTS、Git for Windows、Python 和 FFmpeg，然后运行：
 
-以翻页展厅串联回忆：页面平滑滚动并停靠到章节位置，照片瀑布流缓慢自动往返滚动，鼠标悬停或手动操作时暂停。
-交互卡片使用液态玻璃和悬停轻浮效果；左侧俯视唱片机（手机端缩到左上角）提供六首本地原创钢琴曲，首次点击后按列表循环播放。
+~~~powershell
+npm install
+npx playwright install chromium
+python -m pip install fonttools brotli
+winget install ffmpeg
+~~~
 
-## 日期都是算出来的，不用每天改文件
+安装后重开终端，用 node、git、python 和 ffmpeg 的版本命令确认能运行。首次构建需要以下 OFL 字体源，下载后放进仓库内的 .build-tools/font-source；网站运行时不访问 Google：
 
-「在一起 169 天」「距下一个 5.20 还有 196 天」这些数字**没有一行是写死的**：
-页面加载时用访客本机的时钟现算（`togetherSince` + `today()`），所以传到域名上之后会自己走。
-
-- 换了日期（零点）→ 下次打开就是新的数字
-- 标签页开着一整夜 → 跨过零点会自动重算，切回标签页时也会再算一次
-- 生日 / 纪念日按「月-日」每年轮一次，当天会显示「今天」
-
-要改就只改 `data.js` 的 `togetherSince` 和 `dates-data.js` 里的日期，别去改数字。
-
-> 唯一会让数字「看起来没更新」的是浏览器/CDN 缓存了旧的 JS。
-> 上传后如果还显示旧值，跑一遍 `us-gallery-deploy/purge.mjs`（或强刷一次）。
-
-## 本地预览
-
-```
-node D:\codex\us-gallery-tools\serve.cjs D:\codex\us-gallery 5173
-```
-
-电脑打开 http://localhost:5173 。
-手机和电脑连同一个 Wi-Fi 时，手机打开 `http://电脑的局域网IP:5173` 。
-
-## 结构
-
-| 页 | id | 内容 |
-| --- | --- | --- |
-| 外层首页 | `#home` | 标题 + 四张圆角卡片 + 「开始回忆」按钮，点击后淡入内层，从「去过的地方」开始 |
-| 01 地点 | `#p-places` | 线条勾勒的中国地图 + 8 个去过的城市 |
-| 02 日常 | `#p-memories` | 吃饭与游玩回忆筛选 + 响应式瀑布流，点击打开大图与文字 |
-| 03 时间 | `#p-time` | 时间长廊（8 个节点，来自 `时间.txt`） |
-| 04 纪念日 | `#p-dates` | 五张卡：纪念日 / 在一起天数 / 两个生日 / 重逢日 |
-| 05 未完 | `#p-end` | 结尾文案 |
-
-> 「展品」那一页已经整页删掉了（连同 `.chips / .stories / .card` 的 CSS），
-> 原来的位置换成了「去过的地方」。
-
-### 01 去过的地方
-
-- 地图是**一条线**：`js/china-map.js` 里 `window.CHINA_MAP`，手工按经纬度描的点
-  （大陆 91 个 + 台湾 9 个 + 海南 10 个），用中点二次平滑连成闭合曲线，
-  投影是等距圆柱 + 中纬余弦（`x=(lng-73)×15.876`，`y=(54-lat)×19.38`），
-  viewBox `0 0 1000 717`。不是精确边界，只求像。
-- 城市在 `data.js` 的 `places`（经纬度），用同一个 `CHINA_MAP.project()` 落点，**不连线**。
-- 东边六个（菏泽/青岛/烟台/济南/泰安/徐州）挤在一小块，点上不压字；
-  名字放在右边一列，鼠标指到哪一行，地图上那个点就加亮（`.pin.is-hot`）。
-- 换城市：改 `places` 里的经纬度即可，地图不会动。
-- 重新描轮廓：改 `us-gallery-tools/gen-china-map.cjs` 里的点数组，跑一遍覆盖 `js/china-map.js`。
-
-### 02 一起的日常
-
-- 吃饭回忆在 `assets/food/` 与 `js/food-data.js`，游玩回忆在 `assets/play/` 与 `js/play-data.js`；两组按各自原有的时间顺序交错展示。
-- 分类按钮可筛选「一起吃饭」或「一起玩」。卡片保持照片原始比例，栅格在桌面、平板和手机分别采用 4、3、2 或 1 列。
-- 点击卡片会打开详情层，显示原图、标题与完整文字；图片懒加载，瀑布流缓慢自动上下滚动，鼠标悬停、触摸或手动滚动时暂停。
-- 深链 `#p-food`、`#p-play` 仍可用，会跳转到「日常」并选中对应分类。
-- 新增条目时，把图片放入对应目录，再编辑相应的 `js/*-data.js`；编号和数组顺序沿用现有时间顺序。
-
-### 03 时间长廊
-
-- 内容来自 `D:\回忆\时间.txt`，生成到 `js/time-data.js` 的 `window.TIMELINE`：
-  每条 `{ date: 'YYYY-MM-DD', title, text }`，现在是 8 条（2026.5.6 → 2026.10.24）。
-- 行里显示 `日期 + 标题 + 正文第一行`（单行省略），点开是详情层里的完整一段，可以翻上一条/下一条。
-- 8 条会把一屏撑破，所以 `#p-time` 单独收紧了上下边距和行距（1600×900 正好 900，
-  1280×720 是 720；手机上仍会比屏幕高，靠原有的「比视口高的页可以停在中间」逻辑滚动）。
-
-## 怎么翻
-
-- 滚轮 / 触控板：自然滚动；封面与地点页之间停下时会贴合到其中一页
-- 键盘：↑ ↓ PageUp PageDown ← → Home End
-- 右侧圆点、右上角进度、点「回到封面」都能直接跳页
-- 手机：原生滑动；封面与地点页之间会停靠，其余内容自由滚动
-- 深链：`index.html#p-dates` 直接打开某一页，翻页时会自动更新地址栏
-
-滚轮和触控都使用自然滚动。只有封面与第 01 页「地点」之间保留章节停靠；进入地点页后，其余章节都可连续滚动浏览。
-
-## 改样式
-
-- **配色**：`css/style.css` 顶部 `:root`。底色采用轻微暖调的浅象牙白，香槟金只作少量强调。
-- 页面切换：没有粒子转场；只有封面和地点页之间保留章节停靠。
-- **视差**：任意元素加 `data-par="0.12"`（纵向）、`data-parx="0.24"`（横向）、`data-pars="0.05"`（缩放）。
-  数值是「偏离视口中心一屏时移动多少屏」，正负决定方向。只用于页码幽灵等装饰层。
-- **液态玻璃**：`.glass` 一个类。可调 `--ga` 玻璃体不透明度、`--gi` 高光强度、`--gblur` 模糊、`--gr` 圆角、`--gtint` 底色；
-  `.glass--pill` 药丸、`.glass--tilt` 带指针倾斜、`.glass--wide` 大圆角。
-  `js/glass.js` 负责把 `--gx/--gy` 写到指针位置（只在有鼠标的设备上启用）。
-
-## 替换内容
-
-大部分内容在 `js/data.js`（每一块都有注释），已经有独立数据文件的按右列走：
-
-| 内容 | 位置 |
+| Google Fonts 官方目录 | 下载文件及本地文件名 |
 | --- | --- |
-| 在一起的起始日（大厅天数） | `data.js` 的 `togetherSince`（现在是 `2026-05-20`） |
-| 故事展品 | 已删除（页面和样式一起） |
-| 时间长廊 | **`js/time-data.js`**（`window.TIMELINE`，来自 `时间.txt`） |
-| 吃饭 / 好玩瀑布流 | `js/food-data.js` / `js/play-data.js` |
-| 纪念日 | **`js/dates-data.js`**（`window.DATES`，`mode` 可选 `since` / `annual` / `until`） |
-| 胶片墙照片 | 已删除（胶片墙那一块连数据和样式一起删了） |
-| 地图地点 | `data.js` 的 `places`（经纬度，不连线） |
-| 结尾文案 | `data.js` 的 `ending` |
+| [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) | 可变 TTF → noto.ttf；OFL.txt → noto-OFL.txt |
+| [Playfair Display](https://github.com/google/fonts/tree/main/ofl/playfairdisplay) | 常规可变 TTF → playfair.ttf；斜体可变 TTF → playfair-italic.ttf；OFL.txt → playfair-OFL.txt |
+| [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) | 常规 TTF → mashan.ttf；OFL.txt → mashan-OFL.txt |
 
-`data.js` 现在只剩 `title / subtitle / togetherSince / music / places / ending`；
-原来的 `themes / stories / timeline / photos / dates` 都已经删掉（页面或数据换成了独立的 `*-data.js`）。
+1. 加照片：在 private/photos-raw 内按“年份-月份 空格 城市”建文件夹，把原片放进去。精选图的文件名前加 ★。在 private/data.js 对应条目里用原始相对路径引用照片。
+2. 加小事或信件：编辑 private/data.js 的 things 或 letters。信件编号不要重复；修改界面文案用 private/copy.js。
+3. 加歌：原音频和封面放进 private/music-raw，并在 playlist 写上文件名、标题和演唱者。
+4. 双击预览网站.bat。浏览器只打开本机副本，输入窗口显示的测试密码；预览文件存在 .preview，关闭窗口停止。
+5. 确认内容后双击更新网站.bat，输入两次自己的六位密码，查看文件统计，再选 Y 发布。选 N 会保留产物，不提交。改密码时输入新密码，确认更换后，之前记住本站的设备需要重新解锁。
 
-### 04 纪念日
+出错先看窗口里停在哪一步。数据问题会列出文件和字段，可以先运行 node tools/validate.mjs 检查。HEIC 无法读取时，先在本机把这张图另存为 JPEG，再按需要更新引用。Git 报冲突、网络错误或远端更新时，先处理原因；脚本不会自动拉取或强推。只用 HTTPS 正式地址或 localhost 预览。
 
-五张卡，`since` 是「从那天起过了多少天」，`annual` 是「距下一次还有多少天」：
+六位数字只有一百万种组合；知道站点地址的人可能下载加密文件并在本地试密码。迭代能减慢猜测，不能消除风险。照片和音频处理后使用匿名文件名，静态主机仍然可以直接提供被知道地址的媒体文件。字体子集也可能暴露一些用到的字。不要把私有目录、原片、密码或截图上传。
 
-| 卡 | 日期 | mode |
-| --- | --- | --- |
-| 我们的纪念日 | 2026-05-20 | annual |
-| 我们在一起 | 2026-05-20 | since |
-| 你的生日 | 2026-06-30 | annual |
-| 我的生日 | 2026-04-07 | annual |
-| 我们重逢的日子 | 2026-05-06 | since |
-
-- 照片：放进 `assets/photos/`，在对应条目里填 `'assets/photos/文件名.jpg'`。留空时显示艺术化占位。建议照片长边压到 2000px 以内、单张 500KB 以内。
-- 音乐：左侧唱片机使用 `assets/music/` 中的六首本地原创钢琴曲；首次点击后播放，顺序结束后回到第一首继续循环。
-- 页数变了（增删 `<section class="page">`）时，右上角 `01 / 06` 和右侧圆点会自动跟着变，不用手改。
-
-## 上线（国内访问）
-
-1. 把整个 `us-gallery` 文件夹上传到阿里云 OSS、腾讯云 COS 或七牛云的静态网站托管。
-2. 在中国大陆用自己的域名访问需要 ICP 备案。不想备案的话，可以用托管商提供的默认域名，或者选香港节点（速度稍慢，但不需要备案）。
-3. 用最终网址生成二维码。
-
-## 验证脚本（在 `D:\codex\us-gallery-tools\`）
-
-```
-node verify-pages.cjs <输出目录> 1600 900 desk     # 逐页截图 + 报错/尺寸体检
-node verify-pages.cjs <输出目录> 390 844 mobile    # 手机版
-node verify-food.cjs 1600 900                      # 吃饭页：卡片 / 轨道 / 点开详情
-node wheel-test.cjs 1600 900                       # 滚轮是不是一格一页
-node shot-mid.cjs <输出目录> 1600 900 450          # 截翻页中间态
-
-> 无头浏览器不截图就不出帧，而翻页是靠 `requestAnimationFrame` 推进的：
-> 用 `wheel-test.cjs` 这类只发事件不截图的脚本，会看到「滚了但没动」——那不是 bug。
-> 要么按 `verify-food.cjs` 里那样边截边等，要么用 `--disable-frame-rate-limit`。
-```
+在微信里，可能需要每次输密码；分享图可长按保存。微信提示非官方网页、拦截或不能安装到桌面时，复制链接到系统浏览器打开。
